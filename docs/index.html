@@ -76,13 +76,14 @@
 <nav aria-label="文章生成の章内目次"><a href="#ai-provider">方式とモデル</a><a href="#ai-test">APIキーと接続テスト</a><a href="#ai-usage">使用量と料金</a></nav>
 <h3 id="ai-provider">文章生成方式とモデル</h3>
 <p>ホームの「AI設定」で「AI生成設定」を開きます。「文章生成方式」で選べるのは <code>local</code>、<code>openai</code>、<code>gemini</code> の3つです。<code>local</code> は端末内の定型文を使い、モデルやキーは入力不要です。OpenAI・Geminiでは観測したイベントに応じて文章を生成し、安全な場面では振り返りや雑談も候補になります。一部の緊急通知はAIを選んでいても定型文を使います。</p>
-<p>「OpenAIモデル」または「Geminiモデル」で候補を選ぶか、利用できるモデルIDを直接入力します。初期表示はOpenAIが <code>gpt-5-mini</code>、Geminiが <code>gemini-3.5-flash-lite</code> です。他のモデルを指定する場合は、登録したキーで使えることを接続テストで確かめます。</p>
+<p>「OpenAIモデル」または「Geminiモデル」で候補を選ぶか、利用できるモデルIDを直接入力します。初期表示はOpenAIが <code>gpt-6-luna</code>、Geminiが <code>gemini-3.5-flash-lite</code> です。他のモデルを指定する場合は、登録したキーで使えることを接続テストで確かめます。</p>
 <div class="examples"><figure><img src="images/ai-settings.png" alt="AI生成設定でOpenAIを選択。モデル欄と空のAPIキー欄、接続テストと保存"><figcaption>OpenAIを選んだ画面。</figcaption></figure>
 <figure><img src="images/ai-settings-gemini.png" alt="AI生成設定でGeminiを選択。モデル欄と空のAPIキー欄、利用条件の案内"><figcaption>Geminiを選んだ画面。</figcaption></figure></div>
 <h3 id="ai-test">APIキー・接続テスト・保存</h3>
 <ol><li>選んだサービスのキーを「APIキー（登録・変更）」に入力します。空欄のまま操作すると、選んだサービスの登録済みキーを使います。</li><li>「接続テスト」を押します。実際にAPIへ接続するため、利用条件に応じて通信・使用量が発生します。このボタンだけでは設定は保存されません。</li><li>結果を確認して「保存」。文章生成方式とモデルの変更は次回の監視開始から反映されます。「キャンセル」は保存せず閉じます。</li></ol>
 <p>接続テストが失敗したら、キー、モデルID、ネットワーク、提供元の利用制限や課金設定を確認します。テスト失敗だけで設定がlocalに切り替わることはありません。監視中にAI生成が失敗した場合は、定型文のある通知では定型文に戻る場合があり、AIが必要な自発的発言は見送ります。クラウドを使わず続けるなら手動でlocalを選んで保存してください。</p>
 <h3 id="ai-usage">API使用量と料金</h3>
+<p>v1.2.0では、対象の旧GPT-5モデル設定をGPT-6 Lunaへ自動で読み替えます。APIキーや音声・人格設定は引き継がれます。Lunaのテキスト標準単価は100万トークン当たり、入力0.10ドル、キャッシュ済み入力0.01ドル、出力0.50ドルです。適用条件は公式情報を確認してください。 <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">OpenAI公式のモデル仕様・料金</a></p>
 <p>ホーム下部の「現在の構成・詳細情報」にある「API使用量」で、今回の監視中に記録したトークン数と、算定できた場合の概算額を確認できます。新しく監視を開始すると集計はリセットされます。表示に含まれない使用や料金未算定のモデルがあるため、実際の請求・上限は提供元の管理画面で確認してください。</p>
 <p>ChatGPTなどの月額契約と、コンパニオンがAPIキーで行うAPI利用の料金は別です。OpenAIの料金はAPI側のアカウントで確認します。Geminiも利用するAPIプロジェクトのモデル・無料枠・課金設定に従います。 <a href="https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform">ChatGPTとOpenAI APIの請求</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini APIの料金</a></p>
 </section>

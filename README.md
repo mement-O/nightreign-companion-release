@@ -4,7 +4,7 @@
 
 ## ダウンロード
 
-[**Windows x64版 v1.1.2 をダウンロード**](https://github.com/mement-O/nightreign-companion-release/releases/download/v1.1.2/NightreignCompanion-1.1.2-windows-x64.zip)
+[**Windows x64版 v1.2.0 をダウンロード**](https://github.com/mement-O/nightreign-companion-release/releases/download/v1.2.0/NightreignCompanion-1.2.0-windows-x64.zip)
 
 通常の利用には、上記のZIPファイルのみダウンロードしてください。
 
@@ -32,13 +32,15 @@ Windows 10/11 x64のシステムUCRTと、同梱のMicrosoft Visual C++ v14ラ�
 
 ## 設定と更新
 
+OpenAIの標準は GPT-6 Luna（`gpt-6-luna`）です。対象の旧GPT-5設定は更新後に自動で切り替わります。API料金は利用したトークン量に応じて発生します。 [GPT-6 Lunaの公式料金](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
 設定・画像・出撃記録は展開先の `user-data/` に保存されます。正常終了後はフォルダーごと移動できます。削除や引っ越しの前には「バックアップ・復元」でアプリの外に保存してください。APIキーはバックアップ対象外です。
 
 更新はアプリの「アップデートを確認」から行います。ダウンロードと適用の前にそれぞれ確認が表示されます。詳しい操作は [スクリーンショット付き利用マニュアル](https://mement-o.github.io/nightreign-companion-release/)、[利用ガイド](利用ガイド.md) またはZIP同梱の「利用方法.txt」をご覧ください。
 
 ## バージョンと権利表記
 
-現在の配布版は **1.1.2（Windows x64）** です。主要な変更とファイルの確認情報は各Releaseに記載します。
+現在の配布版は **1.2.0（Windows x64）** です。主要な変更とファイルの確認情報は各Releaseに記載します。
 
 本ツールはファン制作の非公式ツールです。ゲーム開発元・販売元やVOICEVOX開発元の公認・サポートを受けていません。ゲーム名、キャラクター名および第三者素材に関する権利は各権利者に帰属します。VOICEVOX本体は別途導入してください。VOICEVOX音声を利用する際は、利用したことが分かるクレジットを表記し、各音声ライブラリの規約に従ってください。 [VOICEVOX利用規約](https://voicevox.hiroshiba.jp/term/)
 
