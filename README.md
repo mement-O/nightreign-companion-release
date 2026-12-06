@@ -4,7 +4,7 @@
 
 ## ダウンロード
 
-[**Windows x64版 v1.2.0 をダウンロード**](https://github.com/mement-O/nightreign-companion-release/releases/download/v1.2.0/NightreignCompanion-1.2.0-windows-x64.zip)
+[**Windows x64版 v1.3.0 をダウンロード**](https://github.com/mement-O/nightreign-companion-release/releases/download/v1.3.0/NightreignCompanion-1.3.0-windows-x64.zip)
 
 通常の利用には、上記のZIPファイルのみダウンロードしてください。
 
@@ -20,6 +20,15 @@
 ELDEN RING NIGHTREIGNのプレイ画面を監視し、ゲーム中の出来事に合わせて音声と字幕で反応する、非公式のWindows向けコンパニオンです。ゲーム本体は別途必要です。
 
 ![ホーム画面の例。VOICEVOXの春日部つむぎを選択した状態](images/home-voicevox.png)
+
+## v1.3.0の変更点
+
+- 味方を識別できたときは、キャラクター名で声をかけます。同名の味方がいるなど、呼び分けが難しい場合は従来の呼び方を使います。
+- 出撃の挨拶に、確認できた出撃対象、フィールド、編成や前回の敗北を取り入れる場合があります。
+- ボス戦開始の声かけと戦闘後の振り返りを改善し、ローカル定型文の種類を増やしました。
+- 一部の最終ボスで即時の勝利判定に対応しました。撃破表示の取りこぼしを減らし、一部の戦果画面から勝利記録を補完できるようにしました。
+- ホームの発言欄と立ち絵の配置を修正し、オーバーレイを現行の通知帯表示に統一しました。
+- VOICEVOXの感情調整で音高が上がりすぎるのを抑えました。
 
 ## はじめ方
 
@@ -40,7 +49,7 @@ OpenAIの標準は GPT-6 Luna（`gpt-6-luna`）です。対象の旧GPT-5設定�
 
 ## バージョンと権利表記
 
-現在の配布版は **1.2.0（Windows x64）** です。主要な変更とファイルの確認情報は各Releaseに記載します。
+現在の配布版は **1.3.0（Windows x64）** です。主要な変更とファイルの確認情報は各Releaseに記載します。
 
 本ツールはファン制作の非公式ツールです。ゲーム開発元・販売元やVOICEVOX開発元の公認・サポートを受けていません。ゲーム名、キャラクター名および第三者素材に関する権利は各権利者に帰属します。VOICEVOX本体は別途導入してください。VOICEVOX音声を利用する際は、利用したことが分かるクレジットを表記し、各音声ライブラリの規約に従ってください。 [VOICEVOX利用規約](https://voicevox.hiroshiba.jp/term/)
 
