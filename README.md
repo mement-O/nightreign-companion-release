@@ -24,6 +24,18 @@
 2. 展開先の一番上の `NightreignCompanion.exe` を開きます。初回はMicrosoftランタイム利用条件をご確認ください。既存フォルダーに上書き展開しないでください。
 3. 初期設定は**ローカル定型文＋Windows標準日本語音声**で、APIキーは不要です。ゲームを起動し、ホームの「監視状況・操作」→「監視開始」を押します。ひと通り遊んだら「停止」し、「ログ」→「出撃まとめ」を確認できます。
 
+### 初回起動時のWindows警告について
+
+起動用の `NightreignCompanion.exe` にはWindowsのコード署名（Authenticode）がないため、初回起動時にMicrosoft Defender SmartScreenの「Windows によって PC が保護されました」という警告が表示されることがあります。更新用パッケージには専用の署名がありますが、Windowsのコード署名とは別です。
+
+<img src="images/smartscreen-warning.png" width="300" alt="Microsoft Defender SmartScreenの「Windows によって PC が保護されました」という警告の例">
+
+1. ZIPが[本アプリの正式配布ページ](https://github.com/mement-O/nightreign-companion-release/releases/tag/v1.4.0)から取得したものか確認します。
+2. 展開前のZIPのSHA-256を計算し、[SHA-256一覧](https://github.com/mement-O/nightreign-companion-release/releases/download/v1.4.0/SHA256SUMS.txt)で**同じファイル名**の値と照合します。[計算方法](https://mement-o.github.io/nightreign-companion-release/#windows-smartscreen)は利用マニュアルにあります。
+3. 配布元とハッシュの両方を確認でき、そのファイルを信頼できる場合に限り、この警告画面の「詳細情報」から「実行」を選びます。
+
+配布元が不明、ハッシュが不一致、確認できない場合は実行しないでください。「実行」が表示されない場合や、別の脅威の警告が出た場合も中止し、Windowsの保護設定は変更しないでください。
+
 [画面付き利用マニュアル](https://mement-o.github.io/nightreign-companion-release/) · [バックアップと移行](https://mement-o.github.io/nightreign-companion-release/#maintenance) · [変更履歴](CHANGELOG.md) · [クレジット](docs/CREDITS_JA.md)
 
 ## 設定・更新・注意
