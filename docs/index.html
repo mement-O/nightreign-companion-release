@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIGHTREIGN Companion 利用マニュアル</title>
+<title>NIGHTREIGN AIコンパニオン v1.4.0 利用マニュアル</title>
 <style>
 :root{color-scheme:dark}body{margin:0;background:#10121f;color:#eef0ff;font:16px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:2rem 1rem 4rem}h1,h2{line-height:1.3}section{margin-top:2.5rem}a{color:#c6c0ff}nav,aside{background:#1b2033;padding:1rem;border:1px solid #4b5275;border-radius:.5rem}nav a{display:inline-block;margin:.15rem .8rem .15rem 0}img{display:block;max-width:100%;height:auto;border:1px solid #4b5275;border-radius:.4rem}figure{margin:1rem 0}figcaption{color:#c4c7dd;font-size:.9rem}code{overflow-wrap:anywhere}dt{font-weight:700;margin-top:.8rem}dd{margin-left:0}
 </style>
@@ -12,13 +12,18 @@
 </style>
 </head>
 <body><main>
-<h1>NIGHTREIGN Companion 利用マニュアル</h1>
+<h1>NIGHTREIGN AIコンパニオン v1.4.0 利用マニュアル</h1>
 <p>ELDEN RING NIGHTREIGNの画面を監視し、ゲーム中の出来事や探索中の雑談を音声と字幕で知らせる非公式のWindowsアプリです。</p>
-<nav aria-label="目次"><a href="#start">はじめる</a><a href="#voice">音声</a><a href="#voice-details">音声の詳細設定</a><a href="#engine">ENGINE単体</a><a href="#ai">文章生成</a><a href="#speech">発言設定</a><a href="#overlay">オーバーレイ設定</a><a href="#play">監視と記録</a><a href="#maintenance">バックアップと更新</a><a href="#help">困ったとき</a><a href="#credits">利用条件</a></nav>
+<nav aria-label="目次"><a href="#start">はじめる</a><a href="#voice">音声</a><a href="#voice-details">音声の詳細設定</a><a href="#engine">ENGINE単体</a><a href="#ai">文章生成</a><a href="#speech">発言設定</a><a href="#overlay">オーバーレイ設定</a><a href="#strategy">攻略支援</a><a href="#play">監視と記録</a><a href="#maintenance">バックアップと更新</a><a href="#help">困ったとき</a><a href="#limits">認識の制限</a><a href="#credits">利用条件</a></nav>
 
 <section id="start"><h2>ダウンロードと初回起動</h2>
-<p>Windows 10/11 x64とゲーム本体が必要です。アプリ用のPythonやAPIキーは初期設定では不要です。</p>
-<ol><li><a href="https://github.com/mement-O/nightreign-companion-release/releases/latest">配布ページ</a>で、Windows x64版のダウンロード案内にあるZIPを取得します。</li><li>ZIPを右クリックして「すべて展開」し、展開先の一番上の <code>NightreignCompanion.exe</code> を開きます。</li><li>初回はMicrosoftランタイム利用条件を確認し、同意して進みます。Windows標準音声とローカル定型文で開始できます。</li></ol>
+<p>はじめは Windows 標準音声とローカル定型文のままで使えます。音声と文章生成は別々に設定でき、ローカル定型文に API キーは不要です。</p>
+<p>対象は Windows 10/11 x64です。ゲーム本体は別途必要です。PythonとAPIキーは初期設定では不要です。</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">配布形態</th><th scope="col">設定・履歴など</th><th scope="col">フォルダーの移動</th></tr></thead><tbody>
+<tr><th scope="row">固定版</th><td>Windowsユーザー領域の <code>%LOCALAPPDATA%&#92;NightreignCompanionRelease</code>。アプリ本体とは別。</td><td>初回登録後は単純移動せず、付属の「利用方法.txt」の再導入手順を使います。</td></tr>
+<tr><th scope="row">移動可能版</th><td>展開先の <code>user-data</code>。外部指定したログやWindowsに保存したキーは別。</td><td>監視・アプリ・更新を正常終了してから展開先全体を移動し、新しい場所のルートのEXEを起動します。</td></tr>
+</tbody></table></div>
+<ol><li><a href="https://github.com/mement-O/nightreign-companion-release/releases/latest">配布ページ</a>で、Windows x64版のダウンロード案内にあるZIPを取得します。</li><li>配布元と掲載のSHA-256を確認し、ZIPを右クリックして書き込み可能なローカルのフォルダーへ「すべて展開」します。展開先の一番上の <code>NightreignCompanion.exe</code> を開きます。ZIP内から直接実行しないでください。</li><li>初回はMicrosoftランタイム利用条件を確認し、同意して進みます。Windows標準音声とローカル定型文で開始できます。</li></ol>
 <figure><img src="images/home.png" alt="コンパニオンのホーム画面"><figcaption>ホーム画面。ゲームの検出状況と監視の操作を確認できます。</figcaption></figure>
 </section>
 
@@ -31,7 +36,7 @@
 </section>
 
 <section id="voice-details"><h2>音声の詳細設定</h2>
-<nav aria-label="音声の詳細設定の章内目次"><a href="#voice-persona">人格プロファイル</a><a href="#voice-dictionary">ゲーム用語の読み辞書</a><a href="#voice-prosody">感情ごとの声の調整</a><a href="#voice-future">感情別スタイル</a></nav>
+<nav aria-label="音声の詳細設定の章内目次"><a href="#voice-persona">人格プロファイル</a><a href="#voice-dictionary">ゲーム用語の読み辞書</a><a href="#voice-prosody">感情ごとの声の調整</a></nav>
 <p>「音声設定」右側の「詳細設定」から開きます。字幕と立ち絵の調整は<a href="#overlay">オーバーレイ設定</a>をご覧ください。</p>
 <h3 id="voice-persona">人格プロファイル</h3>
 <p>発言の口調を登録する画面です。上部の一覧で人格を選ぶと設定を確認できます。標準人格は読み取り専用なので、「複製」でコピーを作り、名前を変えて「保存」します。</p>
@@ -50,7 +55,7 @@
 <figure><img src="images/voice-dictionary.png" alt="ゲーム用語の読み辞書。表示語とかな、保存と補正前後の試聴操作"></figure>
 <p>下の試聴文にその用語を含め、「補正前を試聴」「補正後を試聴」で比べてから「保存」します。補正後の試聴は入力中の用語と読みを使います。既存の用語は上部の一覧から選んで編集・削除できます。「再読み込み」で未保存の編集を戻せます。保存後は次のVOICEVOX合成から使われます。Windows標準音声には適用されません。</p>
 <h3 id="voice-prosody">感情ごとの声の調整</h3>
-<p>v1.3.0では、VOICEVOXで合成するときの音高の上限は +0.050 です。話速、抑揚、音量はそれぞれの設定が反映されます。</p>
+<p>VOICEVOXで合成するときの音高には上限があります。話速、抑揚、音量はそれぞれの設定が反映されます。</p>
 <p>「調整する感情」で「共通（個別指定がない感情）」か、通常・喜び・心配・高揚・安堵を選びます。保存した個別値、保存した共通値、標準の自動調整の順に使われます。各VOICEVOX話者・スタイルに共通する補正です。</p>
 <figure><img src="images/voice-prosody.png" alt="感情ごとの声の調整。感情の選択、速度・高さ・抑揚の入力と試聴"></figure>
 <div class="table-scroll"><table><thead><tr><th scope="col">設定</th><th scope="col">入力範囲・基準</th><th scope="col">効果</th></tr></thead><tbody>
@@ -59,9 +64,6 @@
 <tr><th scope="row">抑揚の強さ</th><td>0〜2、基準1</td><td>小さくすると抑揚を抑え、大きくすると強めます。</td></tr>
 </tbody></table></div>
 <p>たとえば「心配」で速さ0.95、高さ−0.02、抑揚0.9を入力し、「試聴（画面の未保存値を使用）」で聞けます。VOICEVOXに接続した状態で試聴してください。「この感情の設定を保存」で次の合成から使われます。「変更を元に戻す」は未保存の編集を戻し、「この感情の上書きを解除」は保存済みの上書きを削除します。上書き未保存時の表示値は編集用の基準で、イベント別の自動調整値とは異なる場合があります。</p>
-<h3 id="voice-future">感情別スタイル（将来対応）</h3>
-<p>現在は利用できません。チェックを入れると予定機能の説明が表示されます。発言ごとにVOICEVOXの基本スタイルを切り替える機能は未実装です。「感情ごとの声の調整」や、立ち絵の「感情別に切り替える」は現在使える別の機能です。</p>
-<figure><img src="images/voice-detail-options.png" alt="詳細設定で感情別スタイルの将来対応の説明を開いた画面"></figure>
 </section>
 
 <section id="engine"><h2>ENGINE単体を使う</h2>
@@ -72,6 +74,7 @@
 </section>
 
 <section id="ai"><h2>OpenAI・Geminiとローカル定型文</h2>
+<p>利用中に文章生成が止まったときは、ホームの状態とエラー種別を確認します。一時停止中も必要に応じて定型文を使います。再開を試すボタンが出ている場合、押すと次に必要な別の発言で一度だけ試します。キー未設定・権限・上限エラーは設定や提供元の状態を直してから再確認してください。</p>
 <p>ホームの「AI設定」で生成方式を選びます。初期値のlocalは端末内の定型文です。OpenAIやGeminiを選ぶ場合は、各サービスで取得した自分のAPIキーを対応する設定欄に入力し、接続確認と保存を行います。音声方式とは独立した設定で、利用料やデータの取り扱いは各提供元の条件に従います。キーを画像やログに写さないでください。</p>
 <ul><li><a href="https://platform.openai.com/api-keys">OpenAI PlatformでAPIキーを発行</a></li><li><a href="https://aistudio.google.com/app/apikey">Google AI StudioでGemini APIキーを発行</a></li></ul>
 <nav aria-label="文章生成の章内目次"><a href="#ai-provider">方式とモデル</a><a href="#ai-test">APIキーと接続テスト</a><a href="#ai-usage">使用量と料金</a></nav>
@@ -89,6 +92,7 @@
 </section>
 
 <section id="speech"><h2>発言設定</h2>
+<p>発言設定のボタンからオーバーレイ設定も開けます。「未保存」「保存済み」と、次回の監視開始から反映される設定の表示を確認してください。</p>
 <nav aria-label="発言設定の章内目次"><a href="#speech-events">イベント別の発言設定</a><a href="#speech-frequency">発言頻度</a><a href="#speech-timing">発言タイミング</a><a href="#speech-examples">設定例</a></nav>
 <p>戦闘や出撃の通知を選び、発言間隔を調整します。「保存」を押すと、次回の監視開始から反映されます。監視中に変更した場合は、いったん「停止」を押してから監視を開始し直してください。声の大きさや速さは「音声設定」で変えられます。</p>
 <figure><img src="images/speech-settings.png" alt="発言設定タブ。イベント別の発言設定、発言頻度、発言タイミングが上から並ぶ"><figcaption>初期設定で開いた「発言設定」タブ。</figcaption></figure>
@@ -124,8 +128,9 @@
 </section>
 
 <section id="overlay"><h2>オーバーレイ設定</h2>
+<p>攻略支援の発言と表示は別設定です。タイマーと夜の王候補の表示も個別に切り替えられます。候補は推定で、戦闘や出撃が変わると無効になることがあります。実ゲーム上のテストは表示の確認用で、通常の監視や発言を始める機能ではありません。</p>
 <nav aria-label="オーバーレイ設定の章内目次"><a href="#overlay-display">表示設定</a><a href="#overlay-portraits">キャラクター画像</a><a href="#overlay-size">表示位置・サイズ</a><a href="#overlay-library">画像ライブラリ</a><a href="#overlay-preview">プレビュー・保存</a></nav>
-<p>「音声設定」右側の「オーバーレイ」を開くと、「表示設定」と「キャラクター画像」の2タブが開きます。下部のプレビューで、保存前の見た目を確認できます。</p>
+<p>「音声設定」右側の「オーバーレイ」を開くと、「表示設定」「キャラクター画像」「攻略支援表示」の3タブを使えます。下部のプレビューで、保存前の見た目を確認できます。</p>
 <h3 id="overlay-display">表示設定</h3>
 <figure><img src="images/overlay-display.png" alt="オーバーレイの表示設定タブ。詳細設定を展開し、下にプレビューが表示された画面"></figure>
 <div class="table-scroll"><table><thead><tr><th scope="col">画面の項目</th><th scope="col">初期値と範囲</th><th scope="col">表示への影響</th></tr></thead><tbody>
@@ -187,30 +192,43 @@
 <dl>
 <dt>プレビュー／テスト表示</dt><dd>編集中の表示を確認します。「テスト表示」はサンプル発話を模擬し、音声は再生しません。</dd>
 <dt>同期試聴</dt><dd>VOICEVOXでサンプルを読み上げ、音声と字幕の表示タイミングを試せます。VOICEVOXの選択と接続が必要です。</dd>
-<dt>詳細テスト</dt><dd>「割り込み」は緊急表示への切替、「テスト停止」は試聴・表示の中止、「失敗イベント」は再生失敗時の扱いを試します。「ゲーム上でテスト」はゲームウィンドウが必要で、編集中の設定を一時表示します。</dd>
+<dt>テストと中止</dt><dd>「テスト停止」で試聴・表示を中止できます。「詳細テスト」には割り込みや再生失敗の見本があります。「ゲーム上でテスト」はゲームウィンドウが必要で、編集中の設定を一時表示します。</dd>
 <dt>保存／キャンセル</dt><dd>「保存」で表示設定・画像選択・割当・補正を確定します。監視中のオーバーレイにも保存した設定が反映されます。「キャンセル」では編集中の値を破棄します。画像ライブラリの追加・登録解除・セット作成は即時反映され、元の設定画面をキャンセルしても残ります。</dd>
 </dl>
-<p>下の比較は設定画面のプレビューです。実ゲーム画面ではありません。</p>
-<div class="examples"><figure><img src="images/overlay-preview-default.png" alt="既定の文字サイズと背景不透明度での表示例"><figcaption>変更前。文字28 px、背景76%、立ち絵倍率100%。</figcaption></figure>
-<figure><img src="images/overlay-preview-adjusted.png" alt="文字と立ち絵を拡大し、背景を薄くした表示例"><figcaption>変更後。文字40 px、背景45%、立ち絵倍率145%。</figcaption></figure></div>
 </section>
 
+<section id="strategy"><h2>攻略支援</h2>
+<p>声で聞くには「発言設定」→「攻略支援発言」→「攻略支援の発言を有効にする」を選びます。「ボスの弱点・攻略助言」「襲撃通知」「夜の王の推測」「収縮予告」を個別に切り替え、「保存」します。発言設定の反映には監視の再開が必要です。</p>
+<p>画面に表示するには「オーバーレイ設定」→「攻略支援表示」→「攻略支援をゲーム画面に表示する」を選び、「第2収縮タイマー」「夜の王候補」の必要な方をオンにします。タイマーと候補の位置は別々に、左端と下端からの距離で指定します。文字サイズ・不透明度を調整して「保存」してください。「キャプチャに含める」は攻略支援表示用にも個別にあります。下の図は実際の設定画面の見本で、ゲーム画面ではありません。</p>
+<figure><img src="images/overlay-strategy.png" alt="攻略支援表示タブ。タイマーと候補の位置指定とプレビュー"><figcaption>表示する情報と位置を指定します。プレビューの時刻や候補は動作説明用の見本です。</figcaption></figure>
+<dl><dt>弱点・攻略助言</dt><dd>対応するボスや形態を特定できた場面で、参照資料に基づくヒントを提示します。画面だけから弱点を読み取っているわけではありません。</dd><dt>襲撃通知</dt><dd>対応する襲撃の根拠が確認できた場合に案内します。未対応の襲撃や、画面が隠れているときの検出は保証しません。</dd><dt>第2収縮タイマー</dt><dd>観測した開始条件などを基にした予測です。途中監視や必要な合図を見逃した場合は表示できないことがあります。</dd><dt>夜の王候補</dt><dd>確認済みの編成などから候補を推定します。断定ではなく、情報が不足する場合は候補を出さないことがあります。</dd></dl>
+</section>
 <section id="play"><h2>監視開始・停止とログ</h2>
+<p>「監視開始」「停止」はホームの「監視状況・操作」枠内にあります。ゲーム終了を検出すると監視を停止して出撃の集計を保存します。ゲームを起動し直した後は同じGUIから監視を開始できます。突然終了した場合、記録が残っているセッションは次回の起動時に集計の復元を試みます。</p>
 <p>ゲームを開き、ホームでゲームの検出状態を確認して「監視開始」を押します。出撃開始から記録したい場合は出撃前から監視してください。終了時は「停止」を押し、終了を確認してからアプリを閉じます。</p>
 <p>出撃時には、確認できた出撃対象や編成、フィールドなどを挨拶に取り入れる場合があります。味方をキャラクター名で呼び分けられるときは、その名前で声をかけます。一部の最終ボスは撃破表示より先に勝利を確定できる場合があります。</p>
-<p>「ログ」タブで発言履歴を確認できます。出撃ごとの記録は展開先の <code>user-data/runs</code> が既定です。保存先を変更している場合は指定したフォルダーをご確認ください。</p>
+<p>「ログ」タブの一覧で対象の記録を選び、「出撃まとめ」で結果を確認できます。「発言詳細」「診断詳細」は不調の切り分けにも使います。出撃記録の既定は、固定版のWindowsユーザー領域または移動可能版の <code>user-data</code> にある <code>runs</code> です。保存先を変更した場合は指定先を確認してください。</p>
+<figure><img src="images/logs.png" alt="ログの一覧と出撃まとめ、診断詳細のボタン"></figure>
 </section>
 
 <section id="maintenance"><h2>バックアップ・復元と更新</h2>
+<p>バックアップに通常のログや API キーは含まりません。更新 ZIP と署名は所定のファイル一式を使い、確認画面で内容と現在の版を確認してください。既に使用された版番号には上書き更新できません。失敗時に配布フォルダーやデータを手動削除せず、検証済みの復旧手順に従ってください。</p>
 <p>ホーム下の「バックアップ・復元」から、設定・立ち絵・出撃記憶をアプリフォルダーの外へ保存できます。個別の出撃ログも残すなら監視停止後に <code>runs</code> を別途コピーします。復元一覧を確認してから適用してください。APIキーはWindowsユーザーに紐付いて暗号化され、バックアップの対象外です。</p>
-<p>「アップデートを確認」→「オンラインで更新を確認」を選びます。変更内容を読んでダウンロードを承認し、署名検証後に適用を承認します。アプリは監視を停止して新版を適用し、診断に失敗した場合は旧版へ戻します。初回配布ZIPは別フォルダーに展開してください。</p>
+<p>配信元が設定されている版では「アップデートを確認」→「オンラインで更新を確認」を選びます。変更内容を読んでダウンロードを承認し、署名検証後に適用を別途承認します。アプリは監視を停止して新版を適用し、診断に失敗した場合は検証済みの旧版へ戻します。署名付きの更新ファイル一式が配布されていれば、ローカル更新も使えます。初回配布ZIPを現在のフォルダーへ上書きしないでください。</p>
+<h3>アンインストール・再導入</h3>
+<p>必要な設定・画像・記録を外部にバックアップし、監視・アプリ・更新・復元をすべて正常終了してから展開先を削除してください。固定版のユーザーデータは展開先の外に残ります。移動可能版は <code>user-data</code> も展開先と一緒に削除されるため、保全が必要です。固定版で設定を保持して再導入するときは削除前に付属「利用方法.txt」の手順で準備してください。認証情報や外部に指定した記録先は別扱いです。</p>
 </section>
 
 <section id="help"><h2>困ったとき</h2>
+<p>画像は設定例で、初期値とは異なります。「未保存」が残る場合は必要な変更だけを保存し、画面表示は次回監視時に確認してください。ゲームを再起動した場合、古い監視が完全に停止してから同じウィンドウで再開してください。</p>
 <dl><dt>VOICEVOXが未導入</dt><dd>公式のGUI版を導入するか、Windows標準音声を選びます。</dd><dt>接続できない・ポート使用中</dt><dd>VOICEVOX本体を開いて起動完了を待ち、実際のポートで接続確認します。別のアプリが使っているポートの場合は接続先を見直します。</dd><dt>ENGINEの起動失敗</dt><dd>展開先、実行ファイル、CPU/GPUの設定を確認します。GPU版は対応ドライバーを確認し、画面に表示された起動ログも参照してください。</dd><dt>Windows音声が鳴らない</dt><dd>音量と出力先を確認し、日本語音声が一覧に出ない場合はWindowsの言語・音声設定で追加します。</dd><dt>認識や更新がうまくいかない</dt><dd>ゲーム画面が見える状態で検出表示を確認します。更新情報の取得に失敗した場合は、少し時間を置いて再確認してください。</dd></dl>
 <dl><dt>通知や雑談が出ない</dt><dd>ホームの監視状態とミュートを確認します。通知は該当グループと追加通知の設定、雑談は生成方式とオン・オフを確認してください。発言設定の変更後は、保存して監視を開始し直します。発言間隔を満たしても、画面判定や優先度によって候補が見送られることがあります。音声出力だけを確かめるには「音声設定」の「試聴」を使います。</dd><dt>字幕・立ち絵が出ない</dt><dd>「ゲーム画面に表示する」をオンにして保存し、ゲームが検出されているか、文字・アイコン不透明度が0%になっていないか確認します。字幕は再生開始に同期するため、音声の再生失敗時は表示されないことがあります。立ち絵は「対象話者」と「実際に使用する画像」を確認してください。録画に映らない場合は「キャプチャに含める」と録画ソフトの取り込み方式を見直します。</dd></dl>
+<p>問い合わせには、アプリの版、Windowsと表示モード、起きたことと再現手順、表示された診断番号を添えてください。録画・実ログを渡す場合はプレイヤー名、Windowsのユーザー名、個人フォルダー、APIキーを伏せてください。APIキーの提出は不要です。</p>
+</section>
+<section id="limits"><h2>画面認識の制限</h2>
+<ul><li>ゲームウィンドウとHUDが画面に見える状態で使用してください。他の全画面アプリ・メニュー・マップ・画面通知で表示が隠れると、認識や反応が遅れることがあります。表示方式、解像度、DPIなどが変わったら検出とプレビューを確認してください。すべての表示条件での認識は保証しません。</li><li>名前が似ている場合、増援・複数ゲージ・途中監視などではフィールドボスと夜ボスの区別や編成の確定ができない場合があります。1日目の終了を認識できず、2日目への移行が遅れたり第2夜の反応が出なかったりすることがあります。</li><li>HPゲージが空になったように見えても、別の形態・増援・遮蔽などの可能性があります。撃破と最終勝利は別です。攻略ヒントは参考にとどめ、勝敗、収縮、夜の王についてはゲーム内の表示を優先してください。</li><li>クラウドAPIの応答・音声合成・再生には時間がかかります。状況が変わった発言を取り消したり、外部サービスの状態によって発言を見送ったりします。</li></ul>
 </section>
 <section id="credits"><h2>利用条件・クレジット</h2>
-<p>本アプリは非公式のファン制作ツールです。画面の解像度・表示モード・遮蔽で認識結果が変わります。VOICEVOX音声を配信・投稿する場合は「クレジットをコピー」を利用し、使用した話者の規約に沿って表記してください。画像や第三者ライブラリの表記は<a href="https://github.com/mement-O/nightreign-companion-release#素材クレジット">配布README</a>と同梱文書にあります。 <a href="https://voicevox.hiroshiba.jp/term/">VOICEVOX利用規約</a> · <a href="https://github.com/VOICEVOX/voicevox_vvm/blob/main/TERMS.txt">話者別規約</a></p>
+<p>本アプリは非公式のファン制作ツールです。画面の解像度・表示モード・遮蔽で認識結果が変わります。VOICEVOX音声を配信・投稿する場合は「クレジットをコピー」を利用し、使用した話者の規約に沿って表記してください。画像や第三者ライブラリの表記は<a href="CREDITS_JA.md">クレジット一覧</a>と同梱文書にあります。 <a href="https://voicevox.hiroshiba.jp/term/">VOICEVOX利用規約</a> · <a href="https://github.com/VOICEVOX/voicevox_vvm/blob/main/TERMS.txt">話者別規約</a></p>
 </section>
 </main></body></html>
